@@ -290,6 +290,27 @@ ol,ul{margin:0;padding:0;list-style:none}
 .gd-steps li.on{border-color:var(--amber);color:#fff;background:rgba(243,184,103,.14)}
 .gd-steps li.on::before{background:var(--amber);color:#24180a}
 .gd-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.aiplan{position:fixed;inset:0;z-index:72;display:grid;place-items:center;padding:20px;background:rgba(4,7,16,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadeSwap .25s ease both}
+.aiplan[hidden]{display:none}
+.ap-box{position:relative;width:min(860px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:28px 30px;border-radius:22px;background:var(--glass);border:1px solid rgba(201,182,255,.35);box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.ap-x{position:absolute;right:16px;top:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:20px;cursor:pointer}
+.ap-x:hover{border-color:var(--amber)}
+.ap-k{font:600 12px/1 var(--f-tech);letter-spacing:.2em;color:#c9b6ff}
+.ap-box h2{margin-top:8px;font:900 clamp(22px,2.4vw,30px)/1.25 var(--f-display)}
+.ap-lead{margin-top:10px;color:#cfd6ea;font-size:14.5px;max-width:68ch}
+.ap-box h3{margin:22px 0 10px;font-size:15px;font-weight:700;color:var(--amber)}
+.ap-grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.ap-grid4 div{padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.ap-grid4 b{font-size:14px}.ap-grid4 p{font-size:13px;color:var(--muted);margin-top:4px}
+.ap-val{display:grid;gap:8px}
+.ap-val li{display:flex;gap:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.ap-val li > span{flex:none;width:76px;font:700 12.5px/1.3 var(--f-body);color:#c9b6ff;padding-top:2px}
+.ap-val b{font-size:14.5px}.ap-val p{font-size:13.5px;color:#cfd6ea;margin-top:3px}
+.ap-rule{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(163,226,168,.08);border:1px solid rgba(163,226,168,.3);font-size:13.5px;color:#e4f6e5}
+.ap-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px}
+.ap-shots li{font-size:13px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.04)}
+.ap-shots b{font:600 12px var(--f-tech);color:var(--holo);margin-right:8px}
+.ap-src{margin-top:16px;font-size:12px;color:#8a95b2}
 /* factory sim */
 .grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .grid9 li{display:flex;align-items:baseline;gap:8px;border-radius:10px;padding:7px 10px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:background .35s,border-color .35s,box-shadow .35s}
@@ -341,6 +362,7 @@ ol,ul{margin:0;padding:0;list-style:none}
 /* band: entrance + summary */
 .band-grid{display:grid;grid-template-columns:minmax(280px,.85fr) 1.5fr;gap:28px;align-items:end}
 .band-grid > *{min-width:0}
+.sum-grid{grid-template-columns:minmax(250px,.65fr) 2fr}
 .cover-t{font:900 clamp(40px,4.4vw,64px)/1.05 var(--f-display);letter-spacing:.04em;background:linear-gradient(180deg,#fff,#d8e4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cover-s{margin-top:10px;font:600 17px/1.4 var(--f-display);color:var(--amber);letter-spacing:.08em}
 .cover-p{margin-top:12px;color:var(--muted);font-size:14.5px;max-width:42ch}
@@ -353,9 +375,12 @@ ol,ul{margin:0;padding:0;list-style:none}
 .chap .zs .zn{width:20px;height:20px;font-size:11px;border-width:1.5px}
 .chap .wide{font-size:12px;color:var(--muted)}
 .band-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
-.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .stage{position:relative;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:border-color .25s,background .25s;--c:var(--holo)}
 .stage + .stage::before{content:"›";position:absolute;left:-16px;top:50%;transform:translateY(-50%);color:var(--amber);font:700 20px var(--f-tech)}
+.stage:nth-child(4){--c:#c9b6ff}
+.stage-go{margin-top:10px;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px;border-radius:999px;border:1px solid rgba(201,182,255,.6);background:rgba(201,182,255,.12);color:#ece4ff;font-size:12.5px;cursor:pointer;text-align:left}
+.stage-go:hover{background:rgba(201,182,255,.24)}
 .stage:nth-child(1){--c:var(--holo)} .stage:nth-child(2){--c:var(--amber)} .stage:nth-child(3){--c:var(--leaf)}
 .stage:hover,.stage:focus-within{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
 .stage .k{font:700 26px/1 var(--f-tech);color:var(--c)}
@@ -441,7 +466,7 @@ ol,ul{margin:0;padding:0;list-style:none}
 .is-mobile .dock{width:auto;left:8px;right:8px;transform:none;bottom:8px;max-width:none;padding:6px 8px;border-radius:16px}
 .is-mobile .band-grid{grid-template-columns:1fr;gap:16px}
 .is-mobile .chapters{grid-template-columns:repeat(2,1fr)}
-.is-mobile .stages{grid-template-columns:1fr;gap:12px}
+.is-mobile .stages{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .is-mobile .stage + .stage::before{content:none}
 .is-mobile .cover-t{font-size:38px}
 .is-mobile .p-no{font-size:48px}
@@ -498,6 +523,41 @@ ol,ul{margin:0;padding:0;list-style:none}
   </nav>
 
   <div class="tip" id="tip" role="tooltip"></div>
+  <div class="aiplan" id="aiplan" hidden role="dialog" aria-modal="true" aria-labelledby="aiplanT">
+    <div class="ap-box">
+      <button type="button" class="ap-x" data-aiplan-close aria-label="關閉">×</button>
+      <span class="ap-k">STAGE 04｜落地 AI</span>
+      <h2 id="aiplanT">如果我是世德的 AI 工程師</h2>
+      <p class="ap-lead">負責內部系統開發與生成式 AI 應用導入：用 Python 開發報價、簽核、人事、客戶資料等內部 Web 系統，前後端、資料庫到上線維運一條龍；並導入文件解析、資料抽取、RAG 檢索與 Agent 等 LLM 應用。</p>
+      <h3>上工前必須先懂的四件事</h3>
+      <div class="ap-grid4">
+        <div><b>業務流程</b><p>詢價 → 報價 → 樣品 → PPAP 送審 → 量產 → 出貨；誰簽核、誰對客戶</p></div>
+        <div><b>製程與設備</b><p>模具設計、冷間鍛造、滾牙、熱處理、表面處理、量測</p></div>
+        <div><b>品質體系</b><p>IATF 16949、PPAP、8D，以及各車廠的客戶特殊要求</p></div>
+        <div><b>系統與資料</b><p>現有 ERP 與表單、資料放在哪、權限與機密分級</p></div>
+      </div>
+      <h3>結合世德業務，能創造的價值</h3>
+      <ol class="ap-val">
+        <li><span>報價</span><div><b>圖面解析＋相似件檢索</b><p>客戶圖面與規格 PDF 由 AI 抽出材質、螺紋、強度等級與表面處理，再用 RAG 找出過去做過的相似件與報價紀錄。業務拿到有依據的報價草稿，資深同仁的經驗也留在系統裡。</p></div></li>
+        <li><span>認證</span><div><b>PPAP 文件包 Agent 檢核</b><p>依 PPAP 與 IATF 16949 要求逐項比對送審文件，標出缺件與待簽核項目。美國密西根廠正在跑車廠認證，這類工作最需要不漏件。</p></div></li>
+        <li><span>品質</span><div><b>跨廠品質知識庫</b><p>把高雄、屏東、德國、美國的 8D 報告、量測與金相紀錄、SOP 建成 RAG 知識庫，同仁用中、英、德文提問，答案附原始文件。</p></div></li>
+        <li><span>簽核・人事</span><div><b>一條龍內部 Web 系統</b><p>用 Python 把紙本與 Excel 簽核、教育訓練紀錄改成線上流程，權限分級、紀錄可追溯，也方便稽核時調閱。</p></div></li>
+        <li><span>客戶</span><div><b>詢價信件與客戶規範整理</b><p>Agent 分類客戶來信、摘要詢價內容並建立追蹤，客戶規範文件可檢索比對，降低漏單與誤讀規格的風險。</p></div></li>
+      </ol>
+      <p class="ap-rule">原則：AI 提草稿，人做決定；資料留在公司內部，回答都附來源。以上為職務提案，並非世德現有系統。</p>
+      <h3>短影音企劃｜9:16・58 秒（以 Claude Design 規劃分鏡）</h3>
+      <ol class="ap-shots">
+        <li><b>0:00</b>開場：一顆客製螺絲，背後跑幾張單？</li>
+        <li><b>0:05</b>我的角色：三件事</li>
+        <li><b>0:12</b>先懂業務：從詢價到出貨、四個基地</li>
+        <li><b>0:20</b>價值一：報價從有依據開始</li>
+        <li><b>0:28</b>價值二：車廠認證文件不漏件</li>
+        <li><b>0:36</b>價值三：四個廠的經驗一問就找到</li>
+        <li><b>0:46</b>收尾：AI 提草稿，人做決定</li>
+      </ol>
+      <p class="ap-src">資料來源：世德企業新聞稿（EIN Presswire，2021）、世德參展型錄、時報資訊（2025）、優分析 2026.11.12 法說會報導。課堂作品，非世德工業正式委託或發布。</p>
+    </div>
+  </div>
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="角色設定圖"><figure><img alt="" id="lbImg"><figcaption id="lbCap"></figcaption></figure></div>
   <div class="clean-hint" id="cleanHint" aria-live="polite">點一下畫面，即可再次顯示操作面板</div>
 
@@ -745,18 +805,19 @@ function renderSummary(){
   const st = [
     ['01','認識 AI','Suno · Prezi · ChatPDF<br>NotebookLM · YouTube 匯入',[1]],
     ['02','協作 AI','Prompt · Gemini 研究<br>ChatGPT × Claude',[4,2]],
-    ['03','實踐 AI','世德互動網站 · 職涯 App · 財富花園<br>短影音 · 釀字煙波 · 訂單管理<br>心智模型對弈 · 世德短影音',[6,7,5,9,3,8]]
+    ['03','實踐 AI','世德互動網站 · 職涯 App · 財富花園<br>短影音 · 釀字煙波 · 訂單管理<br>心智模型對弈 · 世德短影音',[6,7,5,9,3,8]],
+    ['04','落地 AI','成為世德的 AI 工程師<br>內部系統 · 文件解析 · RAG · Agent',null]
   ];
-  return `<div class="sheet-grip"></div><div class="band-grid">
+  return `<div class="sheet-grip"></div><div class="band-grid sum-grid">
     <div style="--i:0">
       <div class="p-eyebrow" style="margin-top:0">FINAL · LEARNING REFLECTION</div>
       <div class="p-head"><span class="p-no">11</span><h2>兩個月的學習總結</h2></div>
-      <p class="p-lead">從工具使用者，走向跨模型協作、系統規劃與應用實踐。</p>
-      <p class="p-why" style="margin-top:14px">回到全景：三個學習階段散布在工作坊的各個角落，移到卡片上就會亮起對應區域。</p>
+      <p class="p-lead">從工具使用者，走向跨模型協作、系統規劃與應用實踐，最後把 AI 帶進真實企業。</p>
+      <p class="p-why" style="margin-top:14px">回到全景：前三個學習階段散布在工作坊各個角落，移到卡片上就會亮起對應區域；第四階段串起整間工作坊。</p>
     </div>
     <div style="--i:1">
-      <div class="stages">${st.map((s, i) => `<div class="stage" tabindex="0" data-stage="${i+1}"><span class="k">${s[0]}</span><b>${s[1]}</b><p>${s[2]}</p><span class="zs">${s[3].map(zn).join('')}</span></div>`).join('')}</div>
-      <p class="closing">從<em>會使用 AI</em>，到<em>能用 AI 解決問題</em>。</p>
+      <div class="stages">${st.map((s, i) => `<div class="stage" tabindex="0" data-stage="${i+1}"><span class="k">${s[0]}</span><b>${s[1]}</b><p>${s[2]}</p>${s[3] ? `<span class="zs">${s[3].map(zn).join('')}</span>` : `<button type="button" class="stage-go" data-aiplan>職務藍圖與短影音企劃${ext}</button>`}</div>`).join('')}</div>
+      <p class="closing">從<em>會使用 AI</em>，到<em>能用 AI 為企業解決問題</em>。</p>
       <div class="band-actions"><button class="btn-primary" type="button" data-go="1">重新導覽${ext}</button><button class="btn-ghost" type="button" data-go="0">回到入口</button></div>
     </div>
   </div>`;
@@ -1097,6 +1158,9 @@ document.addEventListener('click', e => {
   if (qb){ const pop = qb.closest('.tool').querySelector('.qr-pop'); pop.hidden = false; qb.setAttribute('aria-expanded', 'true'); pop.querySelector('button').focus(); return; }
   const qc = e.target.closest('[data-qr-close]');
   if (qc){ const t = qc.closest('.tool'); t.querySelector('.qr-pop').hidden = true; const b = t.querySelector('[data-qr]'); b.setAttribute('aria-expanded', 'false'); b.focus(); return; }
+  if (e.target.closest('[data-aiplan]')){ setAuto(false); $('aiplan').hidden = false; $('aiplan').querySelector('.ap-x').focus(); return; }
+  if (!$('aiplan').hidden && (e.target.closest('[data-aiplan-close]') || e.target.id === 'aiplan')){ $('aiplan').hidden = true; const b = panel.querySelector('[data-aiplan]'); if (b) b.focus({preventScroll:true}); return; }
+  if (!$('aiplan').hidden) return;
   const lb = $('lightbox');
   if (!lb.hidden){ lb.hidden = true; return; }
   const zb = e.target.closest('[data-zoom]');
@@ -1133,11 +1197,13 @@ $('mini').onclick = e => {
 document.addEventListener('keydown', e => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   if (document.documentElement.classList.contains('lzq-open')) return;
+  if (!$('aiplan').hidden && e.key !== 'Escape') return;
   const tag = (e.target.tagName || '').toLowerCase();
   if (['input', 'textarea', 'select', 'video'].includes(tag)) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !['button', 'a'].includes(tag))){ e.preventDefault(); go(cur + 1); }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); go(cur - 1); }
   else if (e.key === 'Home'){ go(0); } else if (e.key === 'End'){ go(STOPS.length - 1); }
+  else if (e.key === 'Escape' && !$('aiplan').hidden){ $('aiplan').hidden = true; }
   else if (e.key === 'Escape' && !$('lightbox').hidden){ $('lightbox').hidden = true; }
   else if (e.key === 'Escape'){ document.querySelectorAll('.qr-pop').forEach(p => p.hidden = true); if (STOPS[cur].zone) go(0); }
 });
@@ -1156,7 +1222,7 @@ hitsEl.addEventListener('pointerout', e => { if (!e.relatedTarget || !e.relatedT
 tl.addEventListener('pointerover', e => { const n = e.target.closest('.node'); if (!n) return; const r = n.getBoundingClientRect(); showTip(n.dataset.tip, r.left - 10, r.top); });
 tl.addEventListener('pointerout', e => { if (e.target.closest('.node')) hideTip(); });
 // summary stage hover → light up zones
-const stageHL = n => { for (const k in STAGE_OF) frameEls[k].classList.toggle('dim', n > 0 && STAGE_OF[k] !== n); };
+const stageHL = n => { for (const k in STAGE_OF) frameEls[k].classList.toggle('dim', n > 0 && n < 4 && STAGE_OF[k] !== n); };
 panel.addEventListener('pointerover', e => { const st = e.target.closest('.stage'); if (st) stageHL(+st.dataset.stage); });
 panel.addEventListener('pointerout', e => { const st = e.target.closest('.stage'); if (st && !st.contains(e.relatedTarget)) stageHL(0); });
 panel.addEventListener('focusin', e => { const st = e.target.closest('.stage'); if (st) stageHL(+st.dataset.stage); });
