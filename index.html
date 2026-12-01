@@ -60,9 +60,6 @@ ol,ul{margin:0;padding:0;list-style:none}
 #win{position:absolute;left:0;top:0;overflow:hidden;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 30px 80px rgba(0,0,0,.55)}
 #win img{position:absolute;left:0;top:0;width:1672px;height:941px;display:block;opacity:0;transition:opacity .8s ease;user-select:none;-webkit-user-drag:none}
 #win img.ready{opacity:1}
-#hdLayer{position:absolute;left:0;top:0;width:1672px;height:941px;z-index:1;pointer-events:none}
-#hdLayer img.hd{position:absolute;opacity:0;transition:opacity .6s ease;image-rendering:auto}
-#hdLayer img.hd.on{opacity:1}
 .zf{position:absolute;border-radius:12px;border:1px solid transparent;opacity:0;pointer-events:none;transition:opacity .45s ease,border-color .45s ease,box-shadow .45s ease;--c:var(--holo)}
 .zf{border-width:calc(1px*var(--k))}
 .zf i{position:absolute;width:calc(32px*var(--k));height:calc(32px*var(--k));border:calc(3px*var(--k)) solid var(--c);filter:drop-shadow(0 0 calc(6px*var(--k)) var(--c));--o:calc(-4px*var(--k))}
@@ -84,7 +81,10 @@ ol,ul{margin:0;padding:0;list-style:none}
 #stage.is-ov .chip{opacity:1}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(243,184,103,.7)}70%{box-shadow:0 0 0 calc(7px*var(--inv)) rgba(243,184,103,0)}100%{box-shadow:0 0 0 0 rgba(243,184,103,0)}}
 #signsLayer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-#dust{position:fixed;inset:0;pointer-events:none}
+#closeup{position:fixed;left:0;top:0;margin:0;z-index:6;border-radius:18px;overflow:hidden;opacity:0;pointer-events:none;transform:scale(.94);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 1px rgba(134,216,255,.25),0 30px 80px rgba(0,0,0,.6);background:#0b1226}
+#closeup.on{opacity:1;transform:none}
+#closeup img{display:block;width:100%;height:100%}
+#dust{position:fixed;inset:0;pointer-events:none;z-index:7}
 .vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(4,7,16,.55) 100%)}
 
 /* ---------- top bar ---------- */
@@ -492,12 +492,13 @@ ol,ul{margin:0;padding:0;list-style:none}
   <div id="viewport" aria-label="工作坊場景">
     <div id="stage">
       <img class="bg" src="office-bg.webp" alt="" draggable="false">
-      <div id="win"><div id="hdLayer"></div><img id="sharp" src="office.webp" alt="蒼穹創意科技工作坊的挑高辦公室：九個工作區環繞中央指揮工作站" draggable="false"></div>
+      <div id="win"><img id="sharp" src="office.webp" alt="蒼穹創意科技工作坊的挑高辦公室：九個工作區環繞中央指揮工作站" draggable="false"></div>
       <div id="frames"></div>
       <div id="hits"></div>
     </div>
   </div>
   <svg id="signsLayer" aria-hidden="true"><defs><clipPath id="winClip"><rect id="winClipRect" x="0" y="0" width="1672" height="941"/></clipPath></defs><g id="signsG"><g id="signsBody" clip-path="url(#winClip)"></g></g></svg>
+  <figure id="closeup" aria-hidden="true"><img alt=""></figure>
   <canvas id="dust" aria-hidden="true"></canvas>
   <div class="vignette" aria-hidden="true"></div>
 
@@ -858,25 +859,29 @@ function renderStop(s, i){
 const $ = id => document.getElementById(id);
 const stage = $('stage'), win = $('win'), sharp = $('sharp'), panel = $('panel');
 const framesEl = $('frames'), hitsEl = $('hits'), tip = $('tip'), miniView = $('miniView');
-const signsG = $('signsG'), winClipRect = $('winClipRect'), hdLayer = $('hdLayer');
-// 4x enhanced close-up tiles per zone, loaded on arrival
-const HD = {"1": [484, 329, 672, 382], "2": [0, 494, 516, 282], "3": [1134, 269, 538, 222], "4": [1154, 79, 518, 222], "5": [89, 144, 377, 197], "6": [4, 314, 502, 212], "7": [1144, 469, 528, 227], "8": [584, 84, 442, 232], "9": [979, 649, 693, 292]};
-const hdEls = {};
-function showHD(z){
-  for (const k in hdEls) if (+k !== z) hdEls[k].classList.remove('on');
-  if (!z || !HD[z]) return;
-  let im = hdEls[z];
-  if (!im){
-    const [x, y, w, h] = HD[z];
-    im = hdEls[z] = new Image(); im.className = 'hd'; im.alt = ''; im.decoding = 'async';
-    im.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
-    im.onload = () => { if (STOPS[cur] && STOPS[cur].zone == z) im.classList.add('on'); };
-    im.src = `media/hd-${z}.webp`; hdLayer.appendChild(im);
-    if (im.complete && im.naturalWidth) im.classList.add('on');
-  } else im.classList.add('on');
+const signsG = $('signsG'), winClipRect = $('winClipRect');
+/* ---------- zone close-ups: the redrawn high-resolution illustration of each zone ---------- */
+const closeup = $('closeup'), cuImg = closeup.querySelector('img');
+const ZONE_ALT = z => `${ZONES[z].name}特寫`;
+let cuZone = 0;
+function placeCloseup(){
+  if (!cuZone || !cuImg.naturalWidth) return;
+  const v = viewFor(STOPS[cur]), m = isMobile ? 8 : 18;
+  const ar = cuImg.naturalWidth / cuImg.naturalHeight;
+  let w = v.w - m * 2, h = w / ar;
+  if (h > v.h - m * 2){ h = v.h - m * 2; w = h * ar; }
+  closeup.style.width = w + 'px'; closeup.style.height = h + 'px';
+  closeup.style.left = (v.x + (v.w - w) / 2) + 'px'; closeup.style.top = (v.y + (v.h - h) / 2) + 'px';
 }
-// warm the next zone's tile in the background
-function prefetchHD(i){ const n = STOPS[i + 1]; if (n && n.zone && !hdEls[n.zone]) { const p = new Image(); p.src = `media/hd-${n.zone}.webp`; } }
+function showCloseup(z){
+  if (!z) return hideCloseup();
+  cuZone = z;
+  const ready = () => { if (cuZone !== z) return; placeCloseup(); closeup.classList.add('on'); closeup.setAttribute('aria-hidden', 'false'); };
+  if (cuImg.dataset.z == z && cuImg.complete && cuImg.naturalWidth) { ready(); return; }
+  cuImg.onload = ready; cuImg.alt = ZONE_ALT(z); cuImg.dataset.z = z; cuImg.src = `media/zone-${z}.webp`;
+}
+function hideCloseup(){ cuZone = 0; closeup.classList.remove('on'); closeup.setAttribute('aria-hidden', 'true'); }
+function prefetchCloseup(i){ const n = STOPS[i + 1]; if (n && n.zone) { const p = new Image(); p.src = `media/zone-${n.zone}.webp`; } }
 fetch('signs.svg').then(r => r.ok ? r.text() : Promise.reject(r.status)).then(t => {
   const doc = new DOMParser().parseFromString(t, 'image/svg+xml');
   const body = $('signsBody');
@@ -984,7 +989,6 @@ function apply(c, r, now){
   win.style.transform = `translate(${r.x}px,${r.y}px)`; win.style.width = r.w + 'px'; win.style.height = r.h + 'px';
   win.style.borderRadius = (r === FULL || (r.w >= IW - 1 && r.h >= IH - 1)) ? '0' : '12px';
   sharp.style.transform = `translate(${-r.x}px,${-r.y}px)`;
-  hdLayer.style.transform = sharp.style.transform;
   // vector signs drawn in screen space so they stay sharp at any zoom
   signsG.setAttribute('transform', `matrix(${s.toFixed(5)} 0 0 ${s.toFixed(5)} ${tx.toFixed(2)} ${ty.toFixed(2)})`);
   const full = r === FULL || (r.w >= IW - 1 && r.h >= IH - 1);
@@ -1043,7 +1047,7 @@ function go(i, opt = {}){
   if (i === cur && !opt.force) return;
   const prev = cur; cur = i; seen.add(i);
   const s = STOPS[i];
-  stopSim(); stopGeminiDemo(); showHD(0);
+  stopSim(); stopGeminiDemo(); hideCloseup();
   panel.querySelectorAll('video').forEach(v => v.pause());
   clearTimeout(panelTimer); clearTimeout(autoTimer);
   panel.classList.add('out');
@@ -1062,7 +1066,7 @@ function arrive(i){
   if (i !== cur) return;
   const s = STOPS[i];
   if (seen.size > 1) SND.play('arrive');
-  showHD(STOPS[i].zone); prefetchHD(i);
+  showCloseup(STOPS[i].zone); prefetchCloseup(i);
   stage.style.setProperty('--k', (1 / camNow.s).toFixed(4));
   if (s.zone) frameEls[s.zone].classList.add('on');
   else {
@@ -1274,7 +1278,7 @@ $('viewport').addEventListener('touchend', e => {
 addEventListener('hashchange', () => { const i = STOPS.findIndex(s => s.id === location.hash.slice(1)); if (i >= 0 && i !== cur) go(i, {fromHash:true}); });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => {
   const was = isMobile; layout(); if (cur < 0) return; const s = STOPS[cur];
-  flight = null; camNow = camFor(s); rectNow = rectFor(s);
+  flight = null; camNow = camFor(s); rectNow = rectFor(s); placeCloseup();
   if (was !== isMobile || panel.classList.contains('band') !== (panelMode(s) === 'band')) showPanel(cur); else panel.className = 'panel ' + panelMode(s);
 }, 120); });
 
