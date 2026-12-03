@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>蒼穹創意科技工作坊</title>
-<meta name="description" content="蒼穹創意科技工作坊 AethEr'Is：車用 AI 人才培訓專班期中成果。走進辦公室九個工作區，逐站瀏覽 AI 學習旅程。">
+<meta name="description" content="蒼穹創意科技工作坊 AethEr'Is：個人 AI 工作室。AI 研究、網站與 App、遊戲、角色設計到短影音，走進九個工作區逐站瀏覽。">
 <meta name="theme-color" content="#080d1b">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="蒼穹工作坊">
 <meta property="og:type" content="website">
-<meta property="og:title" content="蒼穹創意科技工作坊｜AI 學習旅程">
-<meta property="og:description" content="車用 AI 人才培訓專班・期中成果：走進辦公室九個工作區，逐站瀏覽兩個月的學習成果。">
+<meta property="og:title" content="蒼穹創意科技工作坊 AethEr'Is｜個人 AI 工作室">
+<meta property="og:description" content="個人 AI 工作室：AI 研究、網站與 App、遊戲、角色設計到短影音，一個人在九個工作區把靈感做成作品。">
 <meta property="og:url" content="https://spheracles.github.io/aetheris-studio/">
 <meta property="og:image" content="https://spheracles.github.io/aetheris-studio/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="office-bg.webp">
 <link rel="preload" as="image" href="office.webp">
 <style>
@@ -314,6 +314,94 @@ ol,ul{margin:0;padding:0;list-style:none}
 .ap-shots li{font-size:13px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.04)}
 .ap-shots b{font:600 12px var(--f-tech);color:var(--holo);margin-right:8px}
 .ap-src{margin-top:16px;font-size:12px;color:#8a95b2}
+/* entrance lockup */
+.cover-lock{display:flex;align-items:center;gap:14px}
+.cover-words{flex:none;display:flex;flex-direction:column;gap:10px;width:max-content}
+.band-grid.cover-grid{grid-template-columns:minmax(300px,1.1fr) 1.4fr}
+.cover-en{margin-top:0;width:max-content;text-transform:none;letter-spacing:0;white-space:nowrap;line-height:1.1}
+.cover-words .cover-t{white-space:nowrap;line-height:1.05}
+.cover-mark{flex:none;width:84px;height:84px;padding:0;border:0;background:none;cursor:pointer;border-radius:16px;transition:transform .35s ease,filter .35s ease}
+.cover-mark img{display:block;width:100%;height:100%;filter:drop-shadow(0 0 16px rgba(134,216,255,.35)) drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.cover-mark:hover{transform:translateY(-2px) rotate(-3deg)}
+.cover-mark:hover img{filter:drop-shadow(0 0 22px rgba(243,184,103,.5)) drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.cover-lock + .cover-s{margin-top:14px}
+.ico-mark{width:20px;height:20px;display:block;flex:none}
+.door-logo img{width:104px;height:104px;filter:drop-shadow(0 0 22px rgba(134,216,255,.45))}
+
+/* brand kit dialog */
+#brandkit .ap-box{width:min(1000px,100%);border-color:rgba(243,181,98,.35);padding-top:24px}
+#brandkit .ap-k{color:#f3b562}
+.bk-tabs{display:flex;gap:6px;margin-top:14px;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);width:max-content;max-width:100%}
+.bk-tabs button{border:0;background:none;padding:8px 16px;border-radius:999px;font-size:14px;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+.bk-tabs button[aria-selected="true"]{background:#f3b562;color:#1d1406;font-weight:700}
+.bk-hero{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center;margin-top:20px}
+.bk-hero > img{width:220px;height:220px;border-radius:50px;box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 1px rgba(143,212,250,.18)}
+.bk-hero p{color:#cfd6ea;font-size:15px;line-height:1.75}
+.bk-els{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.bk-els div{padding-top:12px;border-top:2px solid var(--c)}
+.bk-els b{font-size:15px}.bk-els p{font-size:13px;color:var(--muted);margin-top:4px}
+.bk-vers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bk-vers figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.bk-vers .tile{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;box-shadow:0 0 0 1px var(--line)}
+.bk-vers .tile img{width:62%;height:62%}
+.bk-vers .tile.app img{width:72%;height:72%;border-radius:17%}
+.bk-vers figcaption{font-size:12.5px;color:var(--muted)}
+.bk-vers figcaption b{display:block;color:var(--text);font-size:13.5px}
+.bk-lock{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.bk-lock > div{display:flex;align-items:center;justify-content:center;gap:14px;padding:22px 18px;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.bk-lock img{width:64px;height:64px;flex:none}
+.bk-lock b{display:block;font:900 22px/1.2 "Noto Sans TC",var(--f-body);letter-spacing:.04em}
+.bk-lock small{display:block;margin-top:4px;font:500 10.5px/1.2 var(--f-tech);letter-spacing:.24em}
+.bk-lock .lt{background:#fff;color:#12204A}.bk-lock .lt small{color:#4A5780}
+.bk-lock .dk{background:#0A1330}.bk-lock .dk small{color:#9AA8CF}
+.bk-pal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.bk-pal div{border-radius:12px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.bk-pal i{display:block;height:58px;background:var(--c)}
+.bk-pal span{display:block;padding:8px 10px;font-size:12px;color:var(--muted);line-height:1.45}
+.bk-pal span b{display:block;color:var(--text);font-size:13px}
+.bk-pal code{font:500 11.5px var(--f-tech)}
+.bk-grad{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.bk-grad div{height:26px;border-radius:8px;display:flex;align-items:center;padding:0 10px;font:500 11.5px var(--f-tech);color:#0b1226}
+.bk-type{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bk-type div{padding:14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.bk-type small{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.bk-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bk-rules div{padding:12px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line);font-size:13px;color:#cfd6ea}
+.bk-rules b{display:block;color:var(--text);font-size:14px;margin-bottom:4px}
+.bk-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.bk-sum div{padding:14px;border-radius:14px;background:rgba(243,181,98,.08);border:1px solid rgba(243,181,98,.3)}
+.bk-sum small{display:block;font:600 11px/1 var(--f-tech);letter-spacing:.14em;color:#f3b562}
+.bk-sum b{display:block;margin-top:8px;font:900 22px/1.15 var(--f-display)}
+.bk-sum p{font-size:12.5px;color:var(--muted);margin-top:4px}
+.bk-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.bk-tbl th,.bk-tbl td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.bk-tbl th{font-weight:700;color:var(--holo);font-size:12.5px;white-space:nowrap}
+.bk-tbl td:first-child{white-space:nowrap;font-weight:600}
+.bk-tbl td.num{text-align:right;font-family:var(--f-tech);white-space:nowrap}
+.bk-tbl tr.tot td{font-weight:700;color:#f3b562;border-bottom:0}
+.bk-tbl .lo{color:var(--ok)}.bk-tbl .mid{color:var(--warn)}
+.bk-scroll{overflow-x:auto}
+.bk-time{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;counter-reset:bt}
+.bk-time li{position:relative;padding:22px 8px 0 0;font-size:12.5px;color:var(--muted)}
+.bk-time li::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:linear-gradient(90deg,rgba(143,212,250,.6),rgba(243,181,98,.6))}
+.bk-time li::after{content:"";position:absolute;left:0;top:2px;width:12px;height:12px;border-radius:50%;background:#0A1330;border:2px solid #f3b562}
+.bk-time li:last-child::before{right:auto;width:40%}
+.bk-time b{display:block;color:var(--text);font:600 12.5px var(--f-tech);margin-bottom:2px}
+.bk-check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.bk-check li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.04);font-size:13.5px}
+.bk-check li::before{content:"";flex:none;width:14px;height:14px;margin-top:3px;border-radius:4px;border:1.5px solid #f3b562}
+.bk-list{display:grid;gap:6px}
+.bk-list li{font-size:13.5px;color:#cfd6ea;padding-left:14px;position:relative}
+.bk-list li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:#f3b562}
+.bk-list b{color:var(--text)}
+@media (max-width:760px){
+  .bk-hero{grid-template-columns:1fr}.bk-hero > img{width:140px;height:140px;border-radius:32px}
+  .bk-els,.bk-type,.bk-rules,.bk-lock,.bk-check{grid-template-columns:1fr}
+  .bk-vers,.bk-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bk-pal{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bk-time{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+}
+
 /* factory sim */
 .grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .grid9 li{display:flex;align-items:baseline;gap:8px;border-radius:10px;padding:7px 10px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:background .35s,border-color .35s,box-shadow .35s}
@@ -562,13 +650,162 @@ ol,ul{margin:0;padding:0;list-style:none}
       <p class="ap-src">資料來源：世德企業新聞稿（EIN Presswire，2021）、世德參展型錄、時報資訊（2025）、優分析 2026.11.12 法說會報導。課堂作品，非世德工業正式委託或發布。</p>
     </div>
   </div>
+  <div class="aiplan" id="brandkit" hidden role="dialog" aria-modal="true" aria-labelledby="brandkitT">
+    <div class="ap-box">
+      <button type="button" class="ap-x" data-aiplan-close aria-label="關閉">×</button>
+      <span class="ap-k">BRAND IDENTITY · 2026</span>
+      <h2 id="brandkitT">蒼穹 AethEr'Is 品牌識別與商標</h2>
+      <div class="bk-tabs" role="tablist">
+        <button type="button" role="tab" data-bk="design" aria-selected="true">商標設計</button>
+        <button type="button" role="tab" data-bk="plan" aria-selected="false">商標註冊計畫書</button>
+      </div>
+
+      <div data-bkpane="design">
+        <div class="bk-hero">
+          <img src="brand/app-icon.svg" alt="蒼穹 AethEr'Is App 圖示：星芒 A">
+          <div>
+            <h3 style="margin:0 0 8px">標誌概念｜星芒 A</h3>
+            <p>一座向天頂延伸的 A 形山峰，被一道琥珀色軌道穿越，旁邊亮著一顆指引方向的星。三個元素說的是同一件事：用科技把創意送上天空。</p>
+          </div>
+        </div>
+        <div class="bk-els">
+          <div style="--c:#8FD4FA"><b>A 形山峰</b><p>AethEr'Is 的字首，也是向上攀升的天頂。兩筆等寬直劃，頂點收成銳角，底端圓頭。</p></div>
+          <div style="--c:#F3B562"><b>琥珀軌道</b><p>從左腳下方穿入、右腳上方繞出，科技與創意彼此交織。</p></div>
+          <div style="--c:#FFE7B8"><b>四芒引導星</b><p>天頂旁的一點光，代表靈感與方向，指引學習的路。</p></div>
+        </div>
+
+        <h3>標誌版本</h3>
+        <div class="bk-vers">
+          <figure><div class="tile app" style="background:#0A1330"><img src="brand/app-icon.svg" alt="App 圖示"></div><figcaption><b>App 圖示</b>分頁圖示、手機桌面</figcaption></figure>
+          <figure><div class="tile" style="background:#0A1330"><img src="brand/mark.svg" alt="圖形標誌 深底版本"></div><figcaption><b>圖形｜深底</b>深色網站、影片片尾</figcaption></figure>
+          <figure><div class="tile" style="background:#fff"><img src="brand/mark-ink.svg" alt="圖形標誌 墨稿"></div><figcaption><b>圖形｜墨稿</b>商標申請、印章、雷雕</figcaption></figure>
+          <figure><div class="tile" style="background:#1B2E66"><img src="brand/mark-reverse.svg" alt="圖形標誌 反白"></div><figcaption><b>圖形｜反白</b>照片疊印、單色深底</figcaption></figure>
+        </div>
+        <div class="bk-lock">
+          <div class="lt"><img src="brand/mark-ink.svg" alt=""><span><b>蒼穹創意科技工作坊</b><small>AETHER'IS · CREATIVE TECHNOLOGY STUDIO</small></span></div>
+          <div class="dk"><img src="brand/mark.svg" alt=""><span><b>蒼穹創意科技工作坊</b><small>AETHER'IS · CREATIVE TECHNOLOGY STUDIO</small></span></div>
+        </div>
+
+        <h3>品牌色彩</h3>
+        <div class="bk-pal">
+          <div><i style="--c:#12204A"></i><span><b>蒼穹藍</b><code>#12204A</code><br>主色・標準字</span></div>
+          <div><i style="--c:#0A1330"></i><span><b>夜幕</b><code>#0A1330</code><br>深色背景</span></div>
+          <div><i style="--c:#8FD4FA"></i><span><b>天光藍</b><code>#8FD4FA</code><br>山峰漸層・連結</span></div>
+          <div><i style="--c:#F3B562"></i><span><b>琥珀</b><code>#F3B562</code><br>軌道・行動按鈕</span></div>
+          <div><i style="--c:#E8A445"></i><span><b>星芒金</b><code>#E8A445</code><br>淺底的星</span></div>
+          <div><i style="--c:#FFE7B8"></i><span><b>星光</b><code>#FFE7B8</code><br>深底的星</span></div>
+        </div>
+        <div class="bk-grad">
+          <div style="background:linear-gradient(90deg,#FFFFFF,#8FD4FA)">山峰漸層 #FFFFFF → #8FD4FA</div>
+          <div style="background:linear-gradient(90deg,#D98B36,#FFD18A 55%,#F3B562)">軌道漸層 #D98B36 → #FFD18A → #F3B562</div>
+        </div>
+
+        <h3>字體</h3>
+        <div class="bk-type">
+          <div><small>中文標準字｜思源黑體 Black</small><span style="font:900 22px/1.2 'Noto Sans TC',var(--f-body)">蒼穹創意科技工作坊</span></div>
+          <div><small>英文標準字｜Noto Sans Bold</small><span style="font:700 26px/1.1 var(--f-body)">AethEr'Is</span></div>
+          <div><small>輔助字｜Noto Sans Medium，字距 0.24 em</small><span style="font:500 12px/1.4 var(--f-tech);letter-spacing:.24em">CREATIVE TECHNOLOGY STUDIO</span></div>
+        </div>
+
+        <h3>使用規範</h3>
+        <div class="bk-rules">
+          <div><b>保護區</b>標誌四周至少留出圖形高度的 ¼，文字、邊框與其他圖案都不可進入。</div>
+          <div><b>最小尺寸</b>圖形：螢幕 16 px／印刷 5 mm；直式組合 64 px／18 mm；橫式組合 120 px／30 mm。</div>
+          <div><b>結構</b>512 × 512 網格：頂點 (256, 88)、雙腳 y = 402、腿寬 46、星芒半徑 50。</div>
+        </div>
+      </div>
+
+      <div data-bkpane="plan" hidden>
+        <p class="ap-lead" style="margin-top:18px">建議在台灣以<b>兩件墨色</b>申請，分別保護「星芒 A」圖形與「蒼穹 AethEr'Is」文字，各指定第 9、41、42 類。若順利核准，約 2027 年第 3 季取得註冊。</p>
+        <div class="bk-sum">
+          <div><small>申請件數</small><b>2 件</b><p>A 圖形＋B 文字，C 組合選配</p></div>
+          <div><small>指定類別</small><b>9・41・42</b><p>App、教學內容、網站與系統</p></div>
+          <div><small>官方規費</small><b>NT$32,400</b><p>申請費 17,400＋註冊費 15,000</p></div>
+          <div><small>預計取得</small><b>2027 Q3</b><p>公告後權利 10 年，可延展</p></div>
+        </div>
+
+        <h3>申請策略</h3>
+        <div class="bk-scroll"><table class="bk-tbl">
+          <tr><th>件</th><th>商標圖樣</th><th>為什麼要申請</th><th>優先度</th></tr>
+          <tr><td>A 圖形</td><td>星芒 A，無文字，墨色</td><td>App 圖示、分頁圖示、周邊常單獨出現</td><td>必要</td></tr>
+          <tr><td>B 文字</td><td>「蒼穹 AethEr'Is」，墨色</td><td>別人稱呼你、搜尋你都用這個名字</td><td>必要</td></tr>
+          <tr><td>C 組合</td><td>直式完整標誌，墨色</td><td>與招牌、簡報上的樣子完全一致</td><td>選配</td></tr>
+        </table></div>
+        <ul class="bk-list" style="margin-top:10px">
+          <li><b>墨色申請</b>：權利範圍不綁定配色；彩色申請會把顏色列為商標的一部分。</li>
+          <li><b>識別性</b>：「蒼穹」用於軟體與教育服務屬任意性文字，「AethEr'Is」是自創拼法；「創意科技工作坊」只描述業務，不納入文字商標。</li>
+          <li><b>申請人</b>：個人或公司皆可，之後成立公司再辦移轉登記（每件 NT$2,000）。</li>
+        </ul>
+
+        <h3>指定商品與服務</h3>
+        <div class="bk-scroll"><table class="bk-tbl">
+          <tr><th>類別</th><th>建議名稱（送件前核對）</th><th>對應成果</th></tr>
+          <tr><td>第 9 類</td><td>可下載之電腦應用軟體、手機應用程式、電腦遊戲軟體、教學用電腦軟體、電子出版品、影像檔案</td><td>智慧工廠 App、財富花園、陸軍棋對弈</td></tr>
+          <tr><td>第 41 類</td><td>安排和舉辦工作坊（訓練）、研討會、電腦教學、職業訓練、線上電子出版品、線上遊戲、影片製作、錄影帶剪輯、教育資訊提供</td><td>工作坊導覽、短影音、AI 智學羅盤課程</td></tr>
+          <tr><td>第 42 類</td><td>電腦軟體設計、電腦程式設計、代他人建立及維護網站、網頁設計、SaaS、人工智慧技術諮詢、電腦軟體諮詢、使用者介面設計</td><td>世德企業網站、訂單管理系統、AI 智學羅盤平台</td></tr>
+          <tr><td>第 35 類</td><td>（選配）廣告企劃、為他人進行社群媒體行銷</td><td>對外承接行銷案時才需要</td></tr>
+        </table></div>
+
+        <h3>先前商標檢索與風險</h3>
+        <div class="bk-scroll"><table class="bk-tbl">
+          <tr><th>前案</th><th>類別與內容</th><th>對本案的風險</th></tr>
+          <tr><td>AETHERIS（美國申請 99191846）</td><td>第 42 類，資料中心設施租賃</td><td><span class="lo">台灣低</span>；進美、澳第 42 類時<span class="mid">中高</span></td></tr>
+          <tr><td>AETHERIS（澳洲註冊 2613290）</td><td>第 42 類，同一權利人經馬德里延伸</td><td>同上</td></tr>
+          <tr><td>AETHERIS（美國註冊 8058017）</td><td>第 3 類，化粧品</td><td class="lo">類別不同，低</td></tr>
+          <tr><td>AETHERIS（英國 UK00004267324）</td><td>第 25 類，服飾</td><td class="lo">類別不同，低</td></tr>
+          <tr><td>「蒼穹」（台灣）</td><td>尚未檢索</td><td>遊戲、影視名稱常見，第 9、41 類待確認</td></tr>
+        </table></div>
+        <p class="hint" style="margin-top:8px">若「蒼穹」在同類已有他人註冊，文字商標改以「AethEr'Is」為主，圖形商標照常送件。</p>
+
+        <h3>規費預算（官方規費，不含代理費）</h3>
+        <div class="bk-scroll"><table class="bk-tbl">
+          <tr><th>項目</th><th>計算方式</th><th style="text-align:right">A 圖形</th><th style="text-align:right">B 文字</th></tr>
+          <tr><td>註冊申請費</td><td>每類 3,000 × 3 類</td><td class="num">9,000</td><td class="num">9,000</td></tr>
+          <tr><td>電子申請減收</td><td>每件 −300</td><td class="num">−300</td><td class="num">−300</td></tr>
+          <tr><td>註冊費（核准後繳）</td><td>每類 2,500 × 3 類</td><td class="num">7,500</td><td class="num">7,500</td></tr>
+          <tr class="tot"><td>每件小計</td><td>兩件合計 NT$32,400</td><td class="num">16,200</td><td class="num">16,200</td></tr>
+        </table></div>
+        <p class="hint" style="margin-top:8px">可能另外發生：名稱全採參考名稱每類再 −300；C 組合 +16,200；第 35 類每件 +5,500；加速審查每類 +6,000；異議、延展每類 4,000。</p>
+
+        <h3>審查時程（以 2026 年 12 月底送件推估）</h3>
+        <ol class="bk-time">
+          <li><b>2026.12</b>e 網通送件，取得申請日</li>
+          <li><b>2027.06</b>首次審查通知（約 5.6 個月）</li>
+          <li><b>核准審定</b>收到核准審定書</li>
+          <li><b>+2 個月內</b>繳納註冊費</li>
+          <li><b>2027 Q3</b>公告註冊，取得商標權</li>
+          <li><b>+10 年</b>屆滿前半年申請延展</li>
+        </ol>
+        <p class="hint" style="margin-top:10px">若收到核駁先行通知，需在期限內答辯，時程會再往後延。</p>
+
+        <h3>註冊後維護</h3>
+        <ul class="bk-list">
+          <li><b>持續使用</b>：無正當理由停用滿 3 年，他人可申請廢止；保留同時看得到商標與日期的使用證據。</li>
+          <li><b>監控近似</b>：他人近似商標公告後 3 個月內可提異議，每季查一次商標公報。</li>
+          <li><b>標示方式</b>：申請中可加 ™，取得註冊後才改用 ®。</li>
+          <li><b>海外布局</b>：台灣申請日後 6 個月內到 WTO 會員申請可主張優先權；美、澳第 42 類已有 AETHERIS，進入前先在當地檢索。</li>
+        </ul>
+
+        <h3>行動清單</h3>
+        <ul class="bk-check">
+          <li>在智慧局商標檢索系統完成文字、圖形與 AI 以圖找圖檢索</li>
+          <li>決定申請人名義（個人或公司）</li>
+          <li>用商品服務名稱自動推薦核對第 9、41、42 類名稱</li>
+          <li>申請 e 網通帳號，上傳 A、B 圖樣送件</li>
+          <li>收到核准審定書後 2 個月內繳註冊費</li>
+          <li>公告後開始保留使用證據，每季監控近似商標</li>
+        </ul>
+        <p class="ap-src">規費依《商標規費收費標準》（114 年 6 月 18 日修正）；審查期間依智慧局業務概況估算；分類依尼斯分類第 13-2026 版。本計畫書依公開法規與智慧局資料整理，只供規劃參考，不是法律意見。</p>
+      </div>
+    </div>
+  </div>
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="角色設定圖"><figure><img alt="" id="lbImg"><figcaption id="lbCap"></figcaption></figure></div>
   <div class="clean-hint" id="cleanHint" aria-live="polite">點一下畫面，即可再次顯示操作面板</div>
 
   <div class="doors" id="doors" aria-hidden="true">
     <div class="door l"></div><div class="door r"></div>
     <div class="door-logo">
-      <svg viewBox="0 0 48 48"><path d="M8 40 L24 8 L40 40" fill="none" stroke="#bfe9ff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M3 31 C 14 22, 34 21, 46 27" fill="none" stroke="#f3b867" stroke-width="1.8" stroke-linecap="round"/><path d="M33 5 l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6z" fill="#ffe2b0"/></svg>
+      <img src="brand/mark.svg" alt="">
       <b>蒼穹創意科技工作坊</b>
       <small>AETHER'IS · CREATIVE TECHNOLOGY STUDIO</small>
     </div>
@@ -806,16 +1043,21 @@ function renderCover(){
     const pad = n => String(n).padStart(2, '0'); const range = c.from === 11 ? 'FINAL' : `STEP ${pad(c.from)}–${pad(c.to)}`;
     return `<button class="chap" type="button" data-go="${c.from}"><span class="k">${range}</span><b>${c.name}</b><span class="zs">${zs}</span></button>`;
   }).join('');
-  return `<div class="sheet-grip"></div><div class="band-grid">
+  return `<div class="sheet-grip"></div><div class="band-grid cover-grid">
     <div style="--i:0">
-      <div class="p-eyebrow" style="margin-top:0">AI LEARNING JOURNEY / 2026.11</div>
-      <h1 class="cover-t" style="margin-top:10px">AI 學習旅程</h1>
-      <p class="cover-s">車用 AI 人才培訓專班・期中成果</p>
-      <p class="cover-p">推門走進蒼穹創意科技工作坊。九個工作區依序展開兩個月的學習成果，從工具入門一路走到專案實作。</p>
+      <div class="cover-lock">
+        <div class="cover-words">
+          <div class="p-eyebrow cover-en">AethEr'Is — Creative Technology Studio</div>
+          <h1 class="cover-t">蒼穹創意科技工作坊</h1>
+        </div>
+        <button type="button" class="cover-mark" data-brandkit aria-label="查看品牌識別與商標計畫"><img src="brand/mark.svg" alt="蒼穹 AethEr'Is 星芒 A 商標"></button>
+      </div>
+      <p class="cover-s">個人 AI 工作室</p>
+      <p class="cover-p">AI 研究、網站與 App、遊戲、角色設計到短影音，一個人在九個工作區把靈感做成作品。推門進來，逐站看看。</p>
     </div>
     <div style="--i:1">
       <div class="chapters">${chips}</div>
-      <div class="band-actions"><button class="btn-primary" type="button" data-go="1">開始導覽${ext}</button><button class="btn-ghost" type="button" data-clean><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>一覽全景</button><span class="hint">${isMobile ? '左右滑動或點下方箭頭切換' : '鍵盤 ← → 切換，也可以直接點選場景裡的區域'}</span></div>
+      <div class="band-actions"><button class="btn-primary" type="button" data-go="1">開始導覽${ext}</button><button class="btn-ghost" type="button" data-brandkit><img src="brand/mark.svg" alt="" class="ico-mark">品牌與商標</button><button class="btn-ghost" type="button" data-clean><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>一覽全景</button><span class="hint">${isMobile ? '左右滑動或點下方箭頭切換' : '鍵盤 ← → 切換，也可以直接點選場景裡的區域'}</span></div>
     </div>
   </div>`;
 }
@@ -836,7 +1078,7 @@ function renderSummary(){
     <div style="--i:1">
       <div class="stages">${st.map((s, i) => `<div class="stage" tabindex="0" data-stage="${i+1}"><span class="k">${s[0]}</span><b>${s[1]}</b><p>${s[2]}</p>${s[3] ? `<span class="zs">${s[3].map(zn).join('')}</span>` : `<button type="button" class="stage-go" data-aiplan>職務藍圖與短影音企劃${ext}</button>`}</div>`).join('')}</div>
       <p class="closing">從<em>會使用 AI</em>，到<em>能用 AI 為企業解決問題</em>。</p>
-      <div class="band-actions"><button class="btn-primary" type="button" data-go="1">重新導覽${ext}</button><button class="btn-ghost" type="button" data-go="0">回到入口</button></div>
+      <div class="band-actions"><button class="btn-primary" type="button" data-go="1">重新導覽${ext}</button><button class="btn-ghost" type="button" data-go="0">回到入口</button><button class="btn-ghost" type="button" data-brandkit><img src="brand/mark.svg" alt="" class="ico-mark">品牌與商標</button></div>
     </div>
   </div>`;
 }
@@ -1034,12 +1276,31 @@ function fly(B, RB, dur, done){
 let simTimer = null, autoTimer = null, auto = false, panelTimer = null;
 function locHTML(s){ return s.zone ? `${zn(s.zone)}${ZONES[s.zone].name}` : (s.kind === 'cover' ? '入口大廳 · 全景' : '全景回望 · 學習總結'); }
 function panelMode(s){ return isMobile ? 'sheet' : (s.zone == null ? 'band' : 'side-' + ZONES[s.zone].side); }
+/* entrance lockup: the Chinese title fills the column beside the mark; the English line is tracked out to the same width */
+function fitCover(){
+  const lock = panel.querySelector('.cover-lock'); if (!lock) return;
+  const t = lock.querySelector('.cover-t'), en = lock.querySelector('.cover-en'), mk = lock.querySelector('.cover-mark');
+  const col = lock.parentElement.clientWidth; if (!col) return;
+  t.style.fontSize = '100px'; const w100 = t.getBoundingClientRect().width;
+  const fs = Math.max(22, Math.min(isMobile ? 40 : 54, (col - 36) / (w100 / 100 + 1.45)));
+  t.style.fontSize = fs + 'px';
+  const tw = t.getBoundingClientRect().width - fs * 0.04; // drop the title's trailing letter-spacing so both lines end on the last glyph
+  let ef = Math.max(10.5, Math.min(14, fs * 0.27));
+  en.style.fontSize = ef + 'px'; en.style.letterSpacing = '0px'; en.style.marginRight = '0px';
+  let nw = en.getBoundingClientRect().width;
+  if (nw > tw){ ef = ef * tw / nw; en.style.fontSize = ef + 'px'; nw = en.getBoundingClientRect().width; }
+  const ls = Math.max(0, (tw - nw) / (en.textContent.length - 1));
+  en.style.letterSpacing = ls + 'px'; en.style.marginRight = (-ls) + 'px';
+  const h = lock.querySelector('.cover-words').getBoundingClientRect().height;
+  mk.style.width = mk.style.height = Math.round(h * 1.08) + 'px';
+}
 function showPanel(i){
   const s = STOPS[i];
   panel.className = 'panel ' + panelMode(s);
   panel.innerHTML = renderStop(s, i);
   panel.scrollTop = 0;
   enhance(i);
+  if (s.kind === 'cover'){ fitCover(); if (document.fonts) document.fonts.ready.then(fitCover); }
   if (pendingTab){ const b = panel.querySelector(`[data-tab="${pendingTab}"]`); pendingTab = null; if (b) b.click(); }
 }
 function go(i, opt = {}){
@@ -1191,6 +1452,9 @@ document.addEventListener('click', e => {
 }, true);
 
 /* ---------- events ---------- */
+let dlgFrom = null;
+const openDlg = () => document.querySelector('.aiplan:not([hidden])');
+function closeDlg(od){ od.hidden = true; const b = od.id === 'aiplan' ? panel.querySelector('[data-aiplan]') : (dlgFrom && dlgFrom.isConnected ? dlgFrom : null); if (b) b.focus({preventScroll:true}); }
 document.addEventListener('click', e => {
   if (e.target.closest('[data-lzq]')){ setAuto(false); if (window.LZQ) window.LZQ.open(); return; }
   const g = e.target.closest('[data-go]');
@@ -1200,8 +1464,13 @@ document.addEventListener('click', e => {
   const qc = e.target.closest('[data-qr-close]');
   if (qc){ const t = qc.closest('.tool'); t.querySelector('.qr-pop').hidden = true; const b = t.querySelector('[data-qr]'); b.setAttribute('aria-expanded', 'false'); b.focus(); return; }
   if (e.target.closest('[data-aiplan]')){ setAuto(false); $('aiplan').hidden = false; $('aiplan').querySelector('.ap-x').focus(); return; }
-  if (!$('aiplan').hidden && (e.target.closest('[data-aiplan-close]') || e.target.id === 'aiplan')){ $('aiplan').hidden = true; const b = panel.querySelector('[data-aiplan]'); if (b) b.focus({preventScroll:true}); return; }
-  if (!$('aiplan').hidden) return;
+  const bko = e.target.closest('[data-brandkit]');
+  if (bko){ setAuto(false); dlgFrom = bko; $('brandkit').hidden = false; $('brandkit').querySelector('.ap-box').scrollTop = 0; $('brandkit').querySelector('.ap-x').focus(); return; }
+  const od = openDlg();
+  if (od && (e.target.closest('[data-aiplan-close]') || e.target === od)){ closeDlg(od); return; }
+  const bt = e.target.closest('[data-bk]');
+  if (bt){ const box = $('brandkit'); box.querySelectorAll('[data-bk]').forEach(b => b.setAttribute('aria-selected', String(b === bt))); box.querySelectorAll('[data-bkpane]').forEach(p => p.hidden = p.dataset.bkpane !== bt.dataset.bk); box.querySelector('.ap-box').scrollTop = 0; return; }
+  if (od) return;
   const lb = $('lightbox');
   if (!lb.hidden){ lb.hidden = true; return; }
   const zb = e.target.closest('[data-zoom]');
@@ -1238,13 +1507,13 @@ $('mini').onclick = e => {
 document.addEventListener('keydown', e => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   if (document.documentElement.classList.contains('lzq-open')) return;
-  if (!$('aiplan').hidden && e.key !== 'Escape') return;
+  if (openDlg() && e.key !== 'Escape') return;
   const tag = (e.target.tagName || '').toLowerCase();
   if (['input', 'textarea', 'select', 'video'].includes(tag)) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !['button', 'a'].includes(tag))){ e.preventDefault(); go(cur + 1); }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); go(cur - 1); }
   else if (e.key === 'Home'){ go(0); } else if (e.key === 'End'){ go(STOPS.length - 1); }
-  else if (e.key === 'Escape' && !$('aiplan').hidden){ $('aiplan').hidden = true; }
+  else if (e.key === 'Escape' && openDlg()){ closeDlg(openDlg()); }
   else if (e.key === 'Escape' && !$('lightbox').hidden){ $('lightbox').hidden = true; }
   else if (e.key === 'Escape'){ document.querySelectorAll('.qr-pop').forEach(p => p.hidden = true); if (STOPS[cur].zone) go(0); }
 });
@@ -1279,7 +1548,7 @@ addEventListener('hashchange', () => { const i = STOPS.findIndex(s => s.id === l
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => {
   const was = isMobile; layout(); if (cur < 0) return; const s = STOPS[cur];
   flight = null; camNow = camFor(s); rectNow = rectFor(s); placeCloseup();
-  if (was !== isMobile || panel.classList.contains('band') !== (panelMode(s) === 'band')) showPanel(cur); else panel.className = 'panel ' + panelMode(s);
+  if (was !== isMobile || panel.classList.contains('band') !== (panelMode(s) === 'band')) showPanel(cur); else { panel.className = 'panel ' + panelMode(s); if (s.kind === 'cover') fitCover(); }
 }, 120); });
 
 /* ---------- ambient dust ---------- */
