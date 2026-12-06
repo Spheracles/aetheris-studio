@@ -1,0 +1,64 @@
+/* AnA. 亞納蓋尼西｜AI 導覽助理 */
+.ana [hidden],.ana-chat[hidden],.ana-call[hidden],.ana-bubble[hidden]{display:none!important}
+.ana{position:fixed;left:0;top:0;z-index:45;pointer-events:none;opacity:0;transition:opacity .6s ease;will-change:transform}
+.ana.on{opacity:1}
+.ana.off{opacity:0;visibility:hidden}
+.ana canvas,.ana .ana-still{position:absolute;left:0;top:0;pointer-events:none;display:block}
+.ana-still{object-fit:contain;transform-origin:50% 90%}
+.ana-shadow{position:absolute;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),rgba(0,0,0,0));transform:scale(calc(1 - var(--lift,0) / 120));opacity:calc(1 - var(--lift,0) / 90);pointer-events:none}
+.ana-hit{position:absolute;pointer-events:auto;padding:0;border:0;background:transparent;border-radius:46% 46% 32% 32%;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.ana.dragging .ana-hit{cursor:grabbing}
+.ana-hit:focus-visible{outline:2px solid var(--amber,#f3b867);outline-offset:3px}
+.ana-pin{position:absolute;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:rgba(10,17,36,.9);border:1px solid rgba(243,184,103,.6);color:#f3b867;pointer-events:none}
+.ana-pin svg{width:11px;height:11px}
+.ana-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.ana-bubble{position:fixed;z-index:46;left:0;top:0;max-width:250px;padding:9px 13px 10px;border-radius:14px;background:rgba(10,17,36,.95);border:1px solid rgba(134,216,255,.38);color:#eef1fb;font-size:13.5px;line-height:1.5;box-shadow:0 12px 30px rgba(0,0,0,.45);cursor:pointer;opacity:0;transform:translateY(6px) scale(.96);transform-origin:var(--tx,50%) 100%;transition:opacity .25s ease,transform .3s cubic-bezier(.2,.9,.3,1.3)}
+.ana-bubble.show{opacity:1;transform:none}
+.ana-bubble b{display:block;font-weight:600}
+.ana-bubble small{display:block;margin-top:2px;font-size:12px;color:#a7b1cc}
+.ana-bubble::after{content:"";position:absolute;left:var(--tx,50%);bottom:-6px;width:10px;height:10px;margin-left:-5px;background:inherit;border-right:1px solid rgba(134,216,255,.38);border-bottom:1px solid rgba(134,216,255,.38);transform:rotate(45deg)}
+.ana-bubble.below{transform-origin:var(--tx,50%) 0}
+.ana-bubble.below::after{bottom:auto;top:-6px;transform:rotate(225deg)}
+
+.ana-chat{position:fixed;z-index:47;left:0;top:0;width:340px;max-height:min(470px,calc(100% - 120px));display:flex;flex-direction:column;background:rgba(10,17,36,.97);border:1px solid rgba(134,216,255,.3);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#eef1fb;overflow:hidden}
+.ana-h{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-bottom:1px solid rgba(188,208,255,.15)}
+.ana-h img{width:40px;height:40px;border-radius:12px;background:radial-gradient(circle at 50% 40%,#22406e,#0b1226);flex:none}
+.ana-h div{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.ana-h b{font-size:15px}
+.ana-h small{font-size:12px;color:#a7b1cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ana-hb{flex:none;min-width:36px;height:36px;padding:0 10px;border-radius:10px;border:1px solid rgba(188,208,255,.15);background:rgba(255,255,255,.04);color:#a7b1cc;font-size:13px;cursor:pointer}
+.ana-hb:hover{color:#eef1fb;background:rgba(255,255,255,.08)}
+.ana-x{padding:0;display:grid;place-items:center}
+.ana-x svg{width:14px;height:14px}
+.ana-log{flex:1;min-height:90px;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.ana-log .msg{max-width:90%;padding:8px 12px;border-radius:14px;font-size:14px;line-height:1.62}
+.ana-log .msg p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ana-log .msg-ana{align-self:flex-start;background:rgba(134,216,255,.1);border:1px solid rgba(134,216,255,.2);border-top-left-radius:4px}
+.ana-log .msg-me{align-self:flex-end;background:#f3b867;color:#1d1406;border-top-right-radius:4px}
+.ana-log .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ana-log .acts a,.ana-log .acts button{display:inline-flex;align-items:center;min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid rgba(243,184,103,.5);background:rgba(243,184,103,.1);color:#ffe2b0;font-size:12.5px;text-decoration:none;cursor:pointer}
+.ana-log .acts a:hover,.ana-log .acts button:hover{background:rgba(243,184,103,.2)}
+.ana-log .typing{display:flex;gap:5px;padding:12px 14px}
+.ana-log .typing i{width:7px;height:7px;border-radius:50%;background:#86d8ff;animation:anaDot 1s infinite ease-in-out}
+.ana-log .typing i:nth-child(2){animation-delay:.15s}.ana-log .typing i:nth-child(3){animation-delay:.3s}
+@keyframes anaDot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.ana-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.ana-chips button{min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid rgba(188,208,255,.18);background:rgba(255,255,255,.05);color:#dfe6f5;font-size:13px;cursor:pointer}
+.ana-chips button:hover{border-color:rgba(134,216,255,.5);color:#fff}
+.ana-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid rgba(188,208,255,.15)}
+.ana-form input{flex:1;min-width:0;height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(188,208,255,.2);background:rgba(255,255,255,.06);color:#eef1fb;font:inherit;font-size:15px}
+.ana-form input::placeholder{color:#8f9ab8}
+.ana-form input:focus{outline:none;border-color:rgba(134,216,255,.6)}
+.ana-form button{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:#f3b867;color:#1d1406;display:grid;place-items:center;cursor:pointer}
+.ana-form button svg{width:17px;height:17px}
+.ana-chat.busy .ana-form button{opacity:.5}
+
+.ana-call{position:fixed;z-index:45;right:14px;bottom:calc(var(--bottom,92px) + 12px);display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:999px;border:1px solid rgba(134,216,255,.35);background:rgba(10,17,36,.92);color:#eef1fb;font-size:13.5px;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.ana-call img{width:30px;height:30px;border-radius:50%;background:#16294a}
+
+.is-mobile .ana-chat{left:8px!important;right:8px;width:auto;top:calc(var(--top,56px) + 8px)!important;max-height:56vh}
+.is-mobile .ana-form input{font-size:16px}
+html.clean .ana,html.clean .ana-bubble,html.clean .ana-chat,html.clean .ana-call,
+html.lzq-open .ana,html.lzq-open .ana-bubble,html.lzq-open .ana-chat,html.lzq-open .ana-call{display:none!important}
+@media (prefers-reduced-motion: reduce){.ana-bubble{transition:none}}

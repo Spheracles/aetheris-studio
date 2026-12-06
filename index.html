@@ -573,6 +573,7 @@ ol,ul{margin:0;padding:0;list-style:none}
   .doors{display:none}
 }
 </style>
+<link rel="stylesheet" href="ana/ana.css">
 </head>
 <body>
 <div id="app">
@@ -1128,7 +1129,8 @@ function placeCloseup(){
 function showCloseup(z){
   if (!z) return hideCloseup();
   cuZone = z;
-  const ready = () => { if (cuZone !== z) return; placeCloseup(); closeup.classList.add('on'); closeup.setAttribute('aria-hidden', 'false'); };
+  const ready = () => { if (cuZone !== z) return; placeCloseup(); closeup.classList.add('on'); closeup.setAttribute('aria-hidden', 'false');
+    const r = closeup.getBoundingClientRect(); dispatchEvent(new CustomEvent('aether:closeup', {detail:{z, rect:{left:r.left, top:r.top, right:r.right, bottom:r.bottom, width:r.width, height:r.height}}})); };
   if (cuImg.dataset.z == z && cuImg.complete && cuImg.naturalWidth) { ready(); return; }
   cuImg.onload = ready; cuImg.alt = ZONE_ALT(z); cuImg.dataset.z = z; cuImg.src = `media/zone-${z}.webp`;
 }
@@ -1254,7 +1256,7 @@ function apply(c, r, now){
 }
 function tick(now){
   if (flight){
-    const f = flight; let t = (now - f.t0) / f.dur; if (t >= 1) t = 1;
+    const f = flight; let t = Math.max(0, (now - f.t0) / f.dur); if (t >= 1) t = 1;
     const e = ease(t);
     const v = {x:lerp(f.A.v.x,f.B.v.x,e), y:lerp(f.A.v.y,f.B.v.y,e), w:lerp(f.A.v.w,f.B.v.w,e), h:lerp(f.A.v.h,f.B.v.h,e)};
     const px = v.x + v.w/2, py = v.y + v.h/2;
@@ -1318,6 +1320,7 @@ function go(i, opt = {}){
   if (i === cur && !opt.force) return;
   const prev = cur; cur = i; seen.add(i);
   const s = STOPS[i];
+  dispatchEvent(new CustomEvent('aether:go', {detail:{i, prev}}));
   stopSim(); stopGeminiDemo(); hideCloseup();
   panel.querySelectorAll('video').forEach(v => v.pause());
   clearTimeout(panelTimer); clearTimeout(autoTimer);
@@ -1336,6 +1339,7 @@ function go(i, opt = {}){
 function arrive(i){
   if (i !== cur) return;
   const s = STOPS[i];
+  dispatchEvent(new CustomEvent('aether:arrive', {detail:{i}}));
   if (seen.size > 1) SND.play('arrive');
   showCloseup(STOPS[i].zone); prefetchCloseup(i);
   stage.style.setProperty('--k', (1 / camNow.s).toFixed(4));
@@ -1503,6 +1507,7 @@ function setAuto(on){
   b.querySelector('.t').textContent = on ? '暫停導覽' : '自動導覽';
   $('autoIco').innerHTML = on ? '<path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/>' : '<path d="M5 3.2v9.6L12.8 8z" fill="currentColor"/>';
   if (on){ if (cur === STOPS.length - 1) go(0); else autoTimer = setTimeout(() => go(cur + 1), 2500); }
+  dispatchEvent(new CustomEvent('aether:auto', {detail:{on}}));
 }
 $('btnAuto').onclick = () => setAuto(!auto);
 $('btnFs').onclick = async () => {
@@ -1571,6 +1576,19 @@ function dust(now){ cx.clearRect(0, 0, innerWidth, innerHeight);
   requestAnimationFrame(dust); }
 if (!reduce){ sizeDust(); addEventListener('resize', sizeDust); requestAnimationFrame(dust); }
 
+/* ---------- API for the AI guide AnA. (ana/ana.js) ---------- */
+window.AETHER = {
+  STOPS, ZONES, CHAPTERS, LINKS,
+  get cur(){ return cur; }, get auto(){ return auto; }, get isMobile(){ return isMobile; },
+  layout: () => Object.assign({}, M),
+  go: (i, tab) => { pendingTab = tab || null; if (i === cur && pendingTab){ const b = panel.querySelector(`[data-tab="${pendingTab}"]`); pendingTab = null; if (b) b.click(); return; } go(i); },
+  next: () => go(cur + 1), prev: () => go(cur - 1), setAuto,
+  brand: () => { setAuto(false); dlgFrom = null; $('brandkit').hidden = false; $('brandkit').querySelector('.ap-box').scrollTop = 0; $('brandkit').querySelector('.ap-x').focus(); },
+  fullscreen: () => $('btnFs').click(),
+  sound: on => { SND.setOn(!!on); paintSound(); },
+  closeupRect: () => { if (!cuZone || !closeup.classList.contains('on')) return null; const r = closeup.getBoundingClientRect(); return {left:r.left, top:r.top, right:r.right, bottom:r.bottom, width:r.width, height:r.height}; }
+};
+
 /* ---------- boot ---------- */
 function start(data){
   layout();
@@ -1592,5 +1610,7 @@ window.claude?.hot?.snapshot?.(() => ({i: cur}));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 })();
 </script>
+<script src="ana/ana-3d.js"></script>
+<script src="ana/ana.js"></script>
 </body>
 </html>
