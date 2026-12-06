@@ -848,8 +848,8 @@ const CHAPTERS = [
   {name:'入口', from:0, to:0},
   {name:'工具入門', from:1, to:3},
   {name:'智慧研究', from:4, to:6},
-  {name:'專案實作', from:7, to:11},
-  {name:'學習總結', from:12, to:12}
+  {name:'專案實作', from:7, to:10},
+  {name:'學習總結', from:11, to:11}
 ];
 
 /* ---------- content helpers ---------- */
@@ -898,13 +898,14 @@ const STOPS = [
     ${blk('<span class="cn">模擬的五個分析視角</span>', `<ol class="lst">${['車用供應鏈與策略','汽車零組件產業','企業財務','跨國併購與營運','投資機構策略'].map((t,i) => `<li><span>0${i+1}</span>${t}</li>`).join('')}</ol>`)}
     ${note('注意：專業角色是 AI 模擬的觀點，不代表真人專家背書；結論仍須核對公開資料。')}` },
   { id:'web', zone:6, chapter:2, step:'STEP 04', code:'RESEARCH → WEB', no:'04',
-    title:'世德工業研究：從 PDF 到互動網站',
+    title:'從 PDF 到互動網站',
     lead:'將跨角色研究成果轉換成可探索的企業介紹介面。',
     why:'網站開發區把整份研究 PDF 整合成一個可以點選探索的網站。',
     body:() => `${blk('Pipeline', flow([['','ChatGPT 拆題'],['','Gemini 深研'],['','角色分析'],['','PDF 彙整'],['','Claude 網站']], 'pills'))}
     ${blk('<span class="cn">網站內容的五個探索入口</span>', `<ol class="lst">${['企業沿革與全球布局','高階車用扣件產品','冷鍛／熱處理與品質','專利與研發能力','供應鏈與策略挑戰'].map((t,i) => `<li><span>0${i+1}</span>${t}</li>`).join('')}</ol>`)}
     ${note('資料來源：公開資訊與 AI 研究整理；重要結論須回查原始文件。')}
-    ${cta('sumeeko_analysis','成果 01 / 企業研究','開啟世德介紹網站','spheracles.github.io')}` },
+    ${cta('sumeeko_analysis','成果 01 / 企業研究','開啟世德介紹網站','spheracles.github.io')}
+    ${cta('taipower','成果 12 / 台電時光機','啟動時光巡禮','spheracles.github.io')}` },
   { id:'factory', zone:7, chapter:2, step:'STEP 05', code:'SMART FACTORY', no:'05',
     title:'世德職涯 App：2.5D 工廠與機台安全',
     lead:'以 A1～C3 九宮格工廠，模擬設備操作、資訊面板與安全狀態。',
@@ -1034,15 +1035,6 @@ const STOPS = [
     ${blk('<span class="cn">課堂重點</span>', `<ul class="feat">${['為一間真實企業做 1 支短影音','單一主題・單一受眾・單一訊息','先研究、再腳本、後製作','每句產品宣稱都要能回到來源','直式 9:16・字幕逐字檢查','交付：影片＋理念卡＋來源清單＋AI 說明'].map(t => `<li>${t}</li>`).join('')}</ul><button type="button" class="char-cover notes" data-zoom="media/jim-shortvideo-notes.webp" data-cap="短影音作業重點總整理（阿美元宇宙）"><img src="media/jim-shortvideo-notes-sm.webp" alt="短影音作業重點總整理" loading="lazy"></button><p class="hint" style="margin-top:6px">點圖可放大完整的 13 張課堂重點整理。</p>`)}
     ${note('課堂作品，非世德工業正式委託或發布的廣告。')}
     </div>` },
-  { id:'taipower', zone:6, chapter:3, step:'STEP 11', code:'WEB → TIME MACHINE', no:'11',
-    title:'時光巡禮：臺灣電力發展史',
-    lead:'把一份台電經營現況與發展策略的 Prezi 簡報重新編排，由導覽員帶路，從 1888 年一路走到 2035 年。',
-    why:'回到網站開發區：把一份 Prezi 研究簡報做成有導覽員、儀表板與 3D 模型的互動網站。',
-    body:() => `${blk('<span class="cn">四段航程</span>', flow([['1888–2026','歷史回顧','電業萌芽到核能時代'],['2025–2026','經營與財務','組織、發電結構、營運指標'],['2026','環境與策略','PESTEL · SWOT · TOWS'],['2027–2035','行動路徑','短中長期藍圖與 KPI']]))}
-    ${blk('<span class="cn">時光機停靠的年代</span>', `<ol class="lst">${[["1888", "電業萌芽"], ["1905", "區域供電"], ["1919–1934", "電業整合"], ["1946", "國營重建"], ["1953", "工業化與火力擴張"], ["1970–1973", "石油危機與核能發展"], ["1990–1999", "民營化與電網挑戰"], ["2022–2035", "能源安全、AI 與智慧電網"], ["2026", "新一輪轉型"]].map((e,i) => `<li><span>${String(i+1).padStart(2,'0')}</span>${e[0]}｜${e[1]}</li>`).join('')}</ol>`)}
-    ${blk('<span class="cn">導覽設計</span>', `<ul class="bk-list"><li><b>導覽員喬納森</b>：將近兩百歲的塞席爾象龜、歷史學博士，駕駛時光機並展示全息研究資料。</li><li><b>航程儀表板</b>：按 M 開啟，可直接跳到任一站；方向鍵、滾輪或滑動切換。</li><li><b>延伸素材</b>：公仔版 3D 模型、39 頁 PPTX 簡報、24 頁講者備忘稿 PDF。</li></ul>`)}
-    ${note('研究基準日 2026.12.05；2026 年數據為暫定值。資料來源包括經濟部能源署、台電年報與月報、全國電力資源供需報告等公開資料。')}
-    ${cta('taipower','成果 12 / 台電時光機','啟動時光巡禮','spheracles.github.io')}` },
   { id:'summary', zone:null, chapter:4, kind:'summary' }
 ];
 
@@ -1050,8 +1042,8 @@ const zoneStop = {}; STOPS.forEach((s, i) => { if (s.zone && zoneStop[s.zone] ==
 
 function renderCover(){
   const chips = CHAPTERS.slice(1).map((c, ci) => {
-    const zs = c.from === c.to && c.from === 12 ? '<span class="wide">回到全景</span>' : STOPS.slice(c.from, c.to + 1).map(s => zn(s.zone)).join('');
-    const pad = n => String(n).padStart(2, '0'); const range = c.from === 12 ? 'FINAL' : `STEP ${pad(c.from)}–${pad(c.to)}`;
+    const zs = c.from === c.to && c.from === 11 ? '<span class="wide">回到全景</span>' : STOPS.slice(c.from, c.to + 1).map(s => zn(s.zone)).join('');
+    const pad = n => String(n).padStart(2, '0'); const range = c.from === 11 ? 'FINAL' : `STEP ${pad(c.from)}–${pad(c.to)}`;
     return `<button class="chap" type="button" data-go="${c.from}"><span class="k">${range}</span><b>${c.name}</b><span class="zs">${zs}</span></button>`;
   }).join('');
   return `<div class="sheet-grip"></div><div class="band-grid cover-grid">
@@ -1082,7 +1074,7 @@ function renderSummary(){
   return `<div class="sheet-grip"></div><div class="band-grid sum-grid">
     <div style="--i:0">
       <div class="p-eyebrow" style="margin-top:0">FINAL · LEARNING REFLECTION</div>
-      <div class="p-head"><span class="p-no">12</span><h2>兩個月的學習總結</h2></div>
+      <div class="p-head"><span class="p-no">11</span><h2>兩個月的學習總結</h2></div>
       <p class="p-lead">從工具使用者，走向跨模型協作、系統規劃與應用實踐，最後把 AI 帶進真實企業。</p>
       <p class="p-why" style="margin-top:14px">回到全景：前三個學習階段散布在工作坊各個角落，移到卡片上就會亮起對應區域；第四階段串起整間工作坊。</p>
     </div>

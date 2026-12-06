@@ -338,7 +338,7 @@ const ALIAS = [
   ['toolbox', ['ai工具', '工具入門', '工具箱', 'suno', 'prezi', 'chatpdf', 'notebooklm', '中央指揮', '指揮工作站', '指揮站', '指揮區']],
   ['prompt', ['prompt', '提示詞', '提示工程', '研究指令', '專業指令', '普通提問', '文案寫作', '編輯企劃', '文案區', '寫作區', '文案']],
   ['research', ['chatgpt', 'gemini', '角色扮演', '多模型', '多ai', 'ai研究', '模型實驗', '研究與模型', '實驗區']],
-  ['web', ['世德介紹', '世德網站', '世德工業研究', '企業研究', '互動網站', '網站開發', '系統整合', '網站區', '世德工業']],
+  ['web', ['世德介紹', '世德網站', '世德工業研究', '企業研究', '互動網站', 'pdf到互動', '網站開發', '系統整合', '網站區', '世德工業'], null, 'sumeeko_analysis'],
   ['factory', ['職涯app', '2.5d', '機台安全', '3d列印', '原型製作', '列印區', '3d區']],
   ['sumeeko', ['sumeeko', '智慧工廠', '遊戲開發', '互動設計', '遊戲區', '線上互動', '遊戲']],
   ['garden', ['劉虔瑋', '財富花園', 'wealthgarden', '生活與設施', '生活區', '設施支援', '咖啡', '理財'], 'tg', 'garden'],
@@ -350,10 +350,10 @@ const ALIAS = [
   ['ritual', ['吳俊傑', '心智模型', '孫武', '拿破崙', '陸軍棋', '軍棋', '對弈', '下棋', '展示交流', '發表區', '展示區']],
   ['jim', ['徐嘉敬', '阿美', 'jim', 'youtube', '世德短影音', 'vlog', '短影音'], 'j2'],
   ['jim', ['youtube匯入', '匯入notebooklm'], 'j1'],
-  ['taipower', ['台電', '台灣電力', '時光機', '時光巡禮', '電力發展', '電力史', '喬納森', '電力'], null, 'taipower'],
+  ['web', ['台電', '台灣電力', '時光機', '時光巡禮', '電力發展', '電力史', '喬納森', '電力'], null, 'taipower'],
   ['summary', ['總結', '學習總結', '結論', '收穫', '學到什麼', '學習心得']]
 ];
-const STOP_LINK = { web: 'sumeeko_analysis', sumeeko: 'sumeeko', garden: 'garden', press: 'steam', taipower: 'taipower' };
+const STOP_LINK = { web: 'sumeeko_analysis', sumeeko: 'sumeeko', garden: 'garden', press: 'steam' };
 const idx = id => A.STOPS.findIndex(s => s.id === id);
 function findTarget(n) {
   let best = null;
@@ -440,7 +440,7 @@ function run(u) {
     case 'open': { const href = A.LINKS[t.link]; let ok = false; try { const w = window.open(href, '_blank'); if (w) { w.opener = null; ok = true; } } catch (e) {} if (t.i !== A.cur) A.go(t.i, t.tab); return { say: ok ? '已在新分頁開啟作品網站，這一站的介紹也幫你打開了。' : '作品網站在這裡：', acts: [{ label: '開啟作品網站', href }] }; }
     case 'whoami': rig.play('greet'); return { say: '我是 AnA.，全名亞納蓋尼西（Αναγέννηση，希臘文的「文藝復興」）。我是這間工作坊的 AI 導覽助理：會帶你逛九個工作區、介紹每一站，也會在每一區做不同的事，例如喝咖啡、打電動、伸出工具夾。' };
     case 'help': return { say: '你可以這樣跟我說：「帶我逛一圈」、「帶我去遊戲區」、「台電時光機在哪」、「這一站在講什麼」、「下一站」、「打開財富花園網站」、「看看商標設計」。也可以把我拖到任何位置，說「回到導覽位置」我就會再跟著你。' };
-    case 'list': return { say: '工作坊共有 9 個工作區、11 站：工具入門（01–03）、智慧研究（04–06）、專案實作（07–11），最後是學習總結。想先去哪一區？',
+    case 'list': return { say: '工作坊共有 9 個工作區、10 站：工具入門（01–03）、智慧研究（04–06）、專案實作（07–10），最後是學習總結。想先去哪一區？',
       acts: Object.keys(A.ZONES).map(z => ({ label: A.ZONES[z].name, go: A.STOPS.findIndex(s => s.zone === +z) })) };
     case 'here': return { say: describe(A.cur), acts: linkActs(A.cur) };
     case 'act': { const hitA = ACT_WORD.find(a => a[0].test(u.n)); if (hitA) { rig.play(hitA[1]); return { say: hitA[2] }; } break; }
