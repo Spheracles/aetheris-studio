@@ -1034,10 +1034,10 @@ const STOPS = [
     ${blk('<span class="cn">課堂重點</span>', `<ul class="feat">${['為一間真實企業做 1 支短影音','單一主題・單一受眾・單一訊息','先研究、再腳本、後製作','每句產品宣稱都要能回到來源','直式 9:16・字幕逐字檢查','交付：影片＋理念卡＋來源清單＋AI 說明'].map(t => `<li>${t}</li>`).join('')}</ul><button type="button" class="char-cover notes" data-zoom="media/jim-shortvideo-notes.webp" data-cap="短影音作業重點總整理（阿美元宇宙）"><img src="media/jim-shortvideo-notes-sm.webp" alt="短影音作業重點總整理" loading="lazy"></button><p class="hint" style="margin-top:6px">點圖可放大完整的 13 張課堂重點整理。</p>`)}
     ${note('課堂作品，非世德工業正式委託或發布的廣告。')}
     </div>` },
-  { id:'taipower', zone:4, chapter:3, step:'STEP 11', code:'EDITORIAL → TIME MACHINE', no:'11',
+  { id:'taipower', zone:6, chapter:3, step:'STEP 11', code:'WEB → TIME MACHINE', no:'11',
     title:'時光巡禮：臺灣電力發展史',
     lead:'把一份台電經營現況與發展策略的 Prezi 簡報重新編排，由導覽員帶路，從 1888 年一路走到 2035 年。',
-    why:'第三次回到文案與編輯企劃區：把研究與數據改寫成有角色、有路線、有節奏的故事。',
+    why:'回到網站開發區：把一份 Prezi 研究簡報做成有導覽員、儀表板與 3D 模型的互動網站。',
     body:() => `${blk('<span class="cn">四段航程</span>', flow([['1888–2026','歷史回顧','電業萌芽到核能時代'],['2025–2026','經營與財務','組織、發電結構、營運指標'],['2026','環境與策略','PESTEL · SWOT · TOWS'],['2027–2035','行動路徑','短中長期藍圖與 KPI']]))}
     ${blk('<span class="cn">時光機停靠的年代</span>', `<ol class="lst">${[["1888", "電業萌芽"], ["1905", "區域供電"], ["1919–1934", "電業整合"], ["1946", "國營重建"], ["1953", "工業化與火力擴張"], ["1970–1973", "石油危機與核能發展"], ["1990–1999", "民營化與電網挑戰"], ["2022–2035", "能源安全、AI 與智慧電網"], ["2026", "新一輪轉型"]].map((e,i) => `<li><span>${String(i+1).padStart(2,'0')}</span>${e[0]}｜${e[1]}</li>`).join('')}</ol>`)}
     ${blk('<span class="cn">導覽設計</span>', `<ul class="bk-list"><li><b>導覽員喬納森</b>：將近兩百歲的塞席爾象龜、歷史學博士，駕駛時光機並展示全息研究資料。</li><li><b>航程儀表板</b>：按 M 開啟，可直接跳到任一站；方向鍵、滾輪或滑動切換。</li><li><b>延伸素材</b>：公仔版 3D 模型、39 頁 PPTX 簡報、24 頁講者備忘稿 PDF。</li></ul>`)}
