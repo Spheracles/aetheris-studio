@@ -1001,7 +1001,7 @@ const STOPS = [
       ['拿','拿破崙','極速戰略家與制度重構者','時間、主動權、集中；進取但有界。',['中間位置・分向擊破','軍團分進合擊','士氣槓桿','制度化','攻勢節奏'],'主力壓在一側鐵路線，炸彈隨行；搶節奏、重主動權，兵力變薄時縮短戰線。','b']
     ].map(m => `<article class="mm-c ${m[6]}"><header><img class="mm-face" src="media/${m[6] === 'r' ? 'sunwu' : 'napoleon'}.webp" alt="${m[1]}肖像（AI 生成插畫）" loading="lazy"><div><b>${m[1]}</b><small>${m[2]}</small></div></header><p class="mm-m">${m[3]}</p><ol class="mm-l">${m[4].map((x,i) => `<li><span>M${i+1}</span>${x}</li>`).join('')}</ol><p class="mm-p"><span>棋風</span>${m[5]}</p></article>`).join('')}</div>
     ${note('※ 兩個模型都是依史料與原典的認知模擬，並非孫武或拿破崙本人；拿破崙的判斷語句屬角色模擬，不是歷史原話。')}
-    ${cta('panda','成果 13 / 熊貓的釀酒莊園','開啟音樂餐酒館網站','spheracles.github.io')}` },
+    ${blk('<span class="cn">潘淑君老師</span>', cta('panda','成果 13 / 熊貓的釀酒莊園','開啟音樂餐酒館網站','spheracles.github.io'))}` },
   { id:'jim', zone:4, chapter:3, step:'STEP 10', code:'RESEARCH → SHORT VIDEO', no:'10',
     title:'徐嘉敬講師（阿美 Jim）｜AI 研究流程與短影音',
     lead:'先用 YouTube × NotebookLM × Gemini 建立可查證的研究資料，再依課堂的短影音規格，為世德工業完成一支直式短影音。',
